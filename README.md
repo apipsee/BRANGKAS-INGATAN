@@ -59,18 +59,29 @@ app/src/main/java/id/brangkas/ingatan/
   Doc.java            model dokumen
 app/src/main/res/
   drawable/           ikon vektor (doc, clock, warn, add, sun, moon, menu)
-  values/             theme, colors, strings
-  font/               Righteous (judul)
+  mipmap-*/           ikon peluncur
+  values/             strings.xml, colors.xml, themes.xml
+app/src/main/assets/fonts/  Righteous (judul)
 ```
 
 ## Build
 
-Prasyarat: JDK 17, Android SDK (compileSdk 34, minSdk 26).
+Prasyarat: JDK 17, Android SDK 35, minSdk 24.
 
 ```bash
-./gradlew assembleDebug
+./gradlew assembleDebug          # APK debug: app/build/outputs/apk/debug/
+./gradlew assembleRelease        # APK rilis bertanda tangan: app/build/outputs/apk/release/
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
+
+Rilis memakai keystore sendiri di `keys/` (tidak ikut repo, ada di `.gitignore`):
+
+```
+keys/keystore.properties   storeFile, storePassword, keyAlias, keyPassword
+keys/brangkas-release.jks  kunci tanda tangan, berlaku 10000 hari
+```
+
+Tanpa `keys/keystore.properties`, `assembleRelease` tetap jalan tetapi APK tidak bertanda tangan. Simpan folder `keys/` di tempat aman — update versi berikutnya wajib memakai keystore yang sama.
 
 ## Status pengujian
 
