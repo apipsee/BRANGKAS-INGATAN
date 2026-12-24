@@ -4,6 +4,8 @@ Brankas dokumen pribadi untuk Android: simpan KTP, KK, SIM, STNK, BPKB, dan doku
 
 Tidak ada akun, tidak ada iklan, **tidak ada izin INTERNET** di manifest.
 
+[**Unduh APK (rilis)**](https://github.com/apipsee/BRANGKAS-INGATAN/releases/latest) · package `id.brangkas.ingatan` · minSdk 24
+
 ## Konsep
 
 Dokumen penting (KTP, SIM, STNK, BPKB, paspor, akta) punya masa berlaku dan sering lupa diperpanjang. Aplikasi ini menyimpan salinan digitalnya di dalam perangkat, lalu menghitung sisa masa berlaku dan menandai yang mendekati kedaluwarsa.

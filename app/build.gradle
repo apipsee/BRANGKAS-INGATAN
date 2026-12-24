@@ -16,8 +16,25 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+    signingConfigs {
+        release {
+            def pf = rootProject.file('keys/keystore.properties')
+            if (pf.exists()) {
+                def p = new Properties()
+                pf.withInputStream { p.load(it) }
+                storeFile rootProject.file("keys/${p.storeFile}")
+                storePassword p.storePassword
+                keyAlias p.keyAlias
+                keyPassword p.keyPassword
+            }
+        }
+    }
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+            debuggable false
+            signingConfig signingConfigs.release
+        }
     }
 }
 
